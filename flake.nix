@@ -18,11 +18,6 @@
       url = "github:abenz1267/walker";
       inputs.elephant.follows = "elephant";
     };
-
-    astal.url = "github:aylur/astal";
-
-    ags.url = "github:aylur/ags";
-
   };
 
   outputs =
@@ -30,7 +25,10 @@
     let
       system = "x86_64-linux";
       # pkgs = nixpkgs.legacyPackages.${system};
-      pkgs = import inputs.nixpkgs { inherit system; config.allowUnfree = true; };
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     in
     {
       homeConfigurations."jun2040" = home-manager.lib.homeManagerConfiguration {
