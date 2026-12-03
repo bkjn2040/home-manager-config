@@ -78,6 +78,7 @@ in
       lua-language-server
       metals
       nixd
+      nixfmt
       prettier
       ripgrep
       rust-analyzer
