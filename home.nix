@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, lib, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -30,7 +30,6 @@
     pkgs.sbt
     pkgs.gcc
     pkgs.cmake
-    pkgs.guitarix
 
     pkgs.pwvucontrol
     pkgs.mpv
@@ -61,6 +60,7 @@
     pkgs.zathura
 
     pkgs.codex
+    pkgs.claude-code
   ];
 
   imports = [
@@ -78,10 +78,8 @@
     ./software/firefox
     ./software/git
     ./software/ssh
-    ./software/ticktick
     ./software/unzip
-    ./software/superproductivity
-    ./software/caffeinated-calendar
+    ./software/guitarix.nix
   ];
 
   # Home Manager is pretty goo at managing otfiles. The primary way to manage
@@ -97,6 +95,8 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
+
+
   };
 
   # Home Manager can also manage your environment variables through

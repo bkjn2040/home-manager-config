@@ -82,6 +82,8 @@ in
       }), {
         description = "Toggle fullscreen in a dedicated workspace",
       })
+
+
     '';
 
     # Hyprland 0.55 deprecated hyprlang; 0.56 uses hyprland.lua natively.
