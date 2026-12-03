@@ -31,31 +31,33 @@ in
       nvim-cmp
       nvim-lspconfig
       nvim-web-devicons
-      (nvim-treesitter.withPlugins (parsers: with parsers; [
-        bash
-        c
-        cmake
-        cpp
-        css
-        html
-        javascript
-        jsdoc
-        json
-        latex
-        lua
-        markdown
-        markdown_inline
-        nix
-        query
-        rust
-        scala
-        tsx
-        typescript
-        vim
-        vimdoc
-        yaml
-        bibtex
-      ]))
+      (nvim-treesitter.withPlugins (
+        parsers: with parsers; [
+          bash
+          c
+          cmake
+          cpp
+          css
+          html
+          javascript
+          jsdoc
+          json
+          latex
+          lua
+          markdown
+          markdown_inline
+          nix
+          query
+          rust
+          scala
+          tsx
+          typescript
+          vim
+          vimdoc
+          yaml
+          bibtex
+        ]
+      ))
       oil-nvim
       plenary-nvim
       telescope-fzf-native-nvim

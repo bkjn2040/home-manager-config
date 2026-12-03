@@ -4,8 +4,19 @@ let
   lua = lib.generators.mkLuaInline;
   call = args: { _args = args; };
   dispatcher = expression: lua expression;
-  bind = keys: expression: call [ keys (dispatcher expression) ];
-  flaggedBind = keys: expression: flags: call [ keys (dispatcher expression) flags ];
+  bind =
+    keys: expression:
+    call [
+      keys
+      (dispatcher expression)
+    ];
+  flaggedBind =
+    keys: expression: flags:
+    call [
+      keys
+      (dispatcher expression)
+      flags
+    ];
 in
 {
   wayland.windowManager.hyprland = {
@@ -193,8 +204,12 @@ in
       ];
 
       editworkspace.settings.bind = [
-        (flaggedBind "H" ''hl.dsp.window.move({ workspace = "r-1", follow = true })'' { ignore_mods = true; })
-        (flaggedBind "L" ''hl.dsp.window.move({ workspace = "r+1", follow = true })'' { ignore_mods = true; })
+        (flaggedBind "H" ''hl.dsp.window.move({ workspace = "r-1", follow = true })'' {
+          ignore_mods = true;
+        })
+        (flaggedBind "L" ''hl.dsp.window.move({ workspace = "r+1", follow = true })'' {
+          ignore_mods = true;
+        })
       ];
 
       resize.settings.bind = [
@@ -241,8 +256,7 @@ in
         '';
       };
     in
-    getFrom
-      "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz"
+    getFrom "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz"
       "sha256-SG/NQd3K9DHNr9o4m49LJH+UC/a1eROUjrAQDSn3TAU="
       "Bibata-Modern-Ice";
 }

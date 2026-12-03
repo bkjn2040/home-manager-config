@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  imports = [inputs.walker.homeManagerModules.default];
+  imports = [ inputs.walker.homeManagerModules.default ];
 
   programs.walker = {
     enable = true;
@@ -10,12 +10,25 @@
     # All options from the config.toml can be used here https://github.com/abenz1267/walker/blob/master/resources/config.toml
     config = {
       theme = "default-theme";
-      placeholders."default" = { input = "Search"; list = "Example"; };
+      placeholders."default" = {
+        input = "Search";
+        list = "Example";
+      };
       providers.prefixes = [
-        {provider = "websearch"; prefix = "+";}
-        {provider = "providerlist"; prefix = "_";}
+        {
+          provider = "websearch";
+          prefix = "+";
+        }
+        {
+          provider = "providerlist";
+          prefix = "_";
+        }
       ];
-      keybinds.quick_activate = ["F1" "F2" "F3"];
+      keybinds.quick_activate = [
+        "F1"
+        "F2"
+        "F3"
+      ];
     };
 
     # Set `programs.walker.config.theme="your theme name"` to choose the default theme
@@ -468,7 +481,7 @@
         };
       };
       "other theme name" = {
-          # ...
+        # ...
       };
       # more themes
     };
