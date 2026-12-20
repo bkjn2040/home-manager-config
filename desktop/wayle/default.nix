@@ -26,6 +26,7 @@
             ];
             right = [
               "volume"
+              "brightness"
               "systray"
               "notifications"
             ];
