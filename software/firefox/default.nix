@@ -56,6 +56,11 @@
           Status = "locked";
           Type = "boolean";
         };
+        "ui.systemUsesDarkTheme" = {
+          Value = 1;
+          Status = "default";
+          Type = "number";
+        };
       };
       OverrideFirstRunPage = "";
       ExtensionSettings = {
