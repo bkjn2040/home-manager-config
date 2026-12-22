@@ -9,11 +9,19 @@
       add_newline = false;
       line_break.disabled = false;
 
+      # Nix exports this while the development shell is active.
+      env_var.nix_develop = {
+        variable = "NIX_GCROOT";
+        format = "[  Nix dev ]($style)";
+        style = "bold fg:crust bg:green";
+      };
+
       format = lib.concatStrings [
         "[](red)$username"
         "[](fg:red bg:peach)$directory"
         "[](fg:peach bg:yellow)$git_branch$git_status"
         "[](fg:yellow bg:green)$c$elixir$elm$golang$gradle$haskell$java$julia$nodejs$nim$rust$scala"
+        "\${env_var.nix_develop}"
         "[](fg:green bg:sapphire)$docker_context"
         "[](fg:sapphire bg:lavender)$time[](fg:lavender)"
         "$line_break$character"
