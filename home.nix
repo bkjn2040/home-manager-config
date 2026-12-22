@@ -128,11 +128,17 @@
     TERM = "xterm-color256";
   };
 
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+  };
+
   # A project's .envrc can use `use flake` to enter its pinned toolchain.
   # Run `direnv allow` once in each trusted project.
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;
+    enableZshIntegration = true;
     nix-direnv.enable = true;
   };
 
