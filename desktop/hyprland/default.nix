@@ -106,9 +106,9 @@ in
           gaps_in = 4;
           gaps_out = {
             top = 0;
-            right = 16;
-            bottom = 16;
-            left = 16;
+            right = 8;
+            bottom = 8;
+            left = 8;
           };
         };
 

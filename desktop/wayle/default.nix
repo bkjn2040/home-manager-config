@@ -1,5 +1,11 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  wallpaper = pkgs.fetchurl {
+    url = "https://i.redd.it/4dqrv7mp1x4i1.jpeg";
+    hash = "sha256-lfqYzZ+jiGLO/Y9Jk4HWfN/sErrtgE8aKskVK8VTHVU=";
+  };
+in
 {
   services.wayle = {
     enable = true;
@@ -59,8 +65,16 @@
         };
       };
 
-      # HyprPanel did not manage the wallpaper, so leave Wayle's engine off.
-      wallpaper.engine-enabled = false;
+      wallpaper = {
+        engine-enabled = true;
+        monitors = [
+          {
+            name = "eDP-1";
+            wallpaper = "${wallpaper}";
+            fit-mode = "fill";
+          }
+        ];
+      };
     };
   };
 
