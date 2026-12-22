@@ -132,6 +132,28 @@
     enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
+
+    initContent = ''
+      nix() {
+        if [[ $1 == develop && -t 0 ]]; then
+          local arg
+          for arg in "$@"; do
+            case "$arg" in
+              -c|--command|--phase|--unpack|--configure|--build|--check|--install|--installcheck|--help|--version|--)
+                command nix "$@"
+                return
+                ;;
+            esac
+          done
+
+          # Nix runs the build setup and shellHook before executing this command.
+          set -- "$@" --command ${pkgs.coreutils}/bin/env \
+            SHELL=${config.programs.zsh.package}/bin/zsh ${config.programs.zsh.package}/bin/zsh -i
+        fi
+
+        command nix "$@"
+      }
+    '';
   };
 
   # A project's .envrc can use `use flake` to enter its pinned toolchain.
