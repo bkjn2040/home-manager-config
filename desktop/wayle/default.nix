@@ -27,6 +27,7 @@
             right = [
               "volume"
               "brightness"
+              "battery"
               "systray"
               "notifications"
             ];
