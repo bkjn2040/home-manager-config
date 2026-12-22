@@ -131,6 +131,7 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    syntaxHighlighting.enable = true;
   };
 
   # A project's .envrc can use `use flake` to enter its pinned toolchain.
